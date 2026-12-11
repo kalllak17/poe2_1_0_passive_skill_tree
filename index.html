@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PoE2 Passive Tree Planner</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside id="side">
+  <h1>PoE2 Tree Planner</h1>
+  <div id="treeInfo" class="muted"></div>
+
+  <section>
+    <label>Class
+      <select id="classSel"></select>
+    </label>
+    <label>Ascendancy
+      <select id="ascSel"></select>
+    </label>
+  </section>
+
+  <section>
+    <div class="label">Allocate into</div>
+    <div class="seg" id="modeSeg">
+      <button data-mode="main" class="on">Tree</button>
+      <button data-mode="ws1">Weapon set 1</button>
+      <button data-mode="ws2">Weapon set 2</button>
+    </div>
+    <div class="label">New attribute nodes give</div>
+    <div class="seg" id="attrSeg">
+      <button data-attr="str" class="on">Str</button>
+      <button data-attr="dex">Dex</button>
+      <button data-attr="int">Int</button>
+    </div>
+    <div class="hint">Right-click an allocated attribute node to cycle it.</div>
+  </section>
+
+  <section id="points"></section>
+
+  <section>
+    <input id="search" type="search" placeholder="Search nodes (name or stat)…" autocomplete="off">
+    <div id="searchInfo" class="muted"></div>
+  </section>
+
+  <section class="row">
+    <button id="resetBtn">Reset tree</button>
+    <button id="fitBtn">Fit view</button>
+    <button id="pobBtn" title="Copy a Path of Building import code (tree version 0_6)">Copy PoB code</button>
+  </section>
+  <div id="pobInfo" class="muted"></div>
+
+  <section>
+    <div class="tabs" id="statTabs">
+      <button data-tab="main" class="on">Tree</button>
+      <button data-tab="ws1">+ WS 1</button>
+      <button data-tab="ws2">+ WS 2</button>
+    </div>
+    <div id="attrs"></div>
+    <div id="stats"></div>
+  </section>
+</aside>
+
+<main id="view">
+  <canvas id="cv"></canvas>
+  <div id="tip" hidden></div>
+  <div id="loading">Loading tree…</div>
+  <div id="legend">
+    <span><i class="sw main"></i>Tree</span>
+    <span><i class="sw ws1"></i>Weapon set 1</span>
+    <span><i class="sw ws2"></i>Weapon set 2</span>
+    <span class="muted">Drag to pan · wheel to zoom · click to allocate / remove</span>
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
